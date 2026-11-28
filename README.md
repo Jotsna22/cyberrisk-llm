@@ -34,7 +34,16 @@ The assets and topologies are fictional. By default the CVE identifiers and scor
 
 ## Install
 
-Requires Python 3.10+.
+### Dependencies
+
+* Python 3.10 or later
+* [NetworkX](https://networkx.org) 3.0 or later (the only runtime dependency, installed automatically)
+* pytest 8.0 or later, for the tests (`test` extra)
+* Optional: the `anthropic` SDK, only for the Anthropic-backed `LLMExtractor` (`llm` extra)
+
+The Gemini extractor uses only the Python standard library. It needs a `GEMINI_API_KEY` only for reports that are not already in the committed cache, so the reported results reproduce without one.
+
+### Setup
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -299,7 +308,7 @@ tests/           unit tests (pytest)
 scripts/         run_evaluation.py  verify_nvd.py
 results/         generated CSV/JSON evaluation outputs
 results_superseded/   earlier run, kept for transparency
-report/          final project report (LaTeX)
+report/          final project report: report.pdf (built from report.tex)
 ```
 
 ## Team
